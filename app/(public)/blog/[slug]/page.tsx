@@ -91,7 +91,13 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       <Section surface="white" className="pt-0 md:pt-0 lg:pt-0">
         <Container className="max-w-3xl">
           <article>
-            <RichText html={post.body} />
+            <RichText
+              html={
+                post.body && !/<h[12]\b/i.test(post.body)
+                  ? post.body.replace(/<(\/?)h3(?=[\s>])/gi, "<$1h2")
+                  : post.body
+              }
+            />
           </article>
         </Container>
       </Section>
