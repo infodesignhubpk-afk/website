@@ -26,6 +26,15 @@ const nextConfig: NextConfig = {
     remotePatterns: imageHosts.map((hostname) => ({ protocol: "https" as const, hostname, search: "" })),
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/portfolio/kabir-s-restaurant-full-signage-design-fabrication-installation",
+        destination: "/portfolio/kabirs-restaurant-peshawar",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
