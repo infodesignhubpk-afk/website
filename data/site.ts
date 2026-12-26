@@ -24,7 +24,7 @@ export const siteConfig: SiteConfig = {
     longitude: 71.567736,
   },
   openingHours: [
-    { days: "Mon–Sat", hours: "9:30 AM – 8:00 PM" },
+    { days: "Mon–Sat", hours: "Open 24 hours" },
     { days: "Sun", hours: "Closed" },
   ],
   social: {
