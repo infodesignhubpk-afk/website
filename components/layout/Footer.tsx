@@ -35,7 +35,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-brand">Services</h3>
+          <h2 className="text-sm font-bold uppercase tracking-wider text-brand">Services</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {services.slice(0, 6).map((s) => (
               <li key={s.slug}>
@@ -48,7 +48,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-brand">Company</h3>
+          <h2 className="text-sm font-bold uppercase tracking-wider text-brand">Company</h2>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/about" className="text-white/80 hover:text-brand">About</Link></li>
             <li><Link href="/portfolio" className="text-white/80 hover:text-brand">Portfolio</Link></li>
@@ -63,7 +63,7 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-brand">Hours</h3>
+          <h2 className="text-sm font-bold uppercase tracking-wider text-brand">Hours</h2>
           <ul className="mt-4 space-y-2 text-sm text-white/80">
             {site.openingHours.map((h) => (
               <li key={h.days}>
@@ -71,7 +71,7 @@ export async function Footer() {
               </li>
             ))}
           </ul>
-          <h3 className="mt-8 text-sm font-bold uppercase tracking-wider text-brand">Follow</h3>
+          <h2 className="mt-8 text-sm font-bold uppercase tracking-wider text-brand">Follow</h2>
           <div className="mt-4">
             <SocialLinks social={site.social} />
           </div>
