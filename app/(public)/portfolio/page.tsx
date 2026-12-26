@@ -81,6 +81,7 @@ export default async function PortfolioPage({
             })}
           </ul>
 
+          <h2 className="sr-only">Portfolio projects</h2>
           <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
               <li key={item.slug}>
