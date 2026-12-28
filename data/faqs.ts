@@ -45,7 +45,7 @@ export const whyChooseUs = [
   {
     title: "Local market context",
     description:
-      "Seven years designing for Peshawar businesses across retail, food, real estate, education and healthcare. We know what works on University Road and what does not.",
+      "Serving Peshawar since 2013, we design for businesses in retail, food, real estate, education and healthcare. We know what works on University Road and what does not.",
   },
   {
     title: "Print-tested artwork",
