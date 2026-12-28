@@ -70,8 +70,8 @@ export function localBusiness(): JsonLdNode {
       {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "00:00",
-        closes: "23:59",
+        opens: "09:00",
+        closes: "18:00",
       },
     ],
     sameAs: Object.values(siteConfig.social).filter(Boolean),
