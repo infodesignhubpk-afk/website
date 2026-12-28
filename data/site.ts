@@ -3,17 +3,17 @@ import type { SiteConfig } from "@/types";
 const env = process.env;
 
 export const siteConfig: SiteConfig = {
-  name: "Design Hub",
-  legalName: "Design Hub Peshawar",
+  name: "Design Hub Advertising Company",
+  legalName: "Design Hub Advertising Company",
   shortDescription:
     "Branding, printing, signage and digital marketing agency in Peshawar.",
   url: env.NEXT_PUBLIC_SITE_URL ?? "https://www.designhub.com.pk",
-  phone: env.NEXT_PUBLIC_PHONE ?? "+923001234567",
-  phoneDisplay: "+92 300 123 4567",
-  whatsappNumber: env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923001234567",
+  phone: env.NEXT_PUBLIC_PHONE ?? "+923139093537",
+  phoneDisplay: "+92 313 9093537",
+  whatsappNumber: env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923139093537",
   email: env.NEXT_PUBLIC_EMAIL ?? "info.designhubpk@gmail.com",
   address: {
-    street: "Office No. G-12, Karimi Trade Center, Qissa Khwani Bazaar Jhangi Muhallah",
+    street: "Office No. G-12, Karimi Trade Center, Qissa Khawani Bazaar Jhangi Muhallah",
     locality: "Peshawar",
     region: "Khyber Pakhtunkhwa",
     postalCode: "25000",
@@ -24,7 +24,7 @@ export const siteConfig: SiteConfig = {
     longitude: 71.567736,
   },
   openingHours: [
-    { days: "Mon–Sat", hours: "Open 24 hours" },
+    { days: "Mon–Sat", hours: "9:00 AM – 6:00 PM" },
     { days: "Sun", hours: "Closed" },
   ],
   social: {
@@ -32,7 +32,7 @@ export const siteConfig: SiteConfig = {
     instagram: "https://instagram.com/designhubpeshawar",
     linkedin: "https://linkedin.com/company/designhub-peshawar",
   },
-  founded: 2018,
+  founded: 2013,
 };
 
 export const navLinks = [
@@ -49,5 +49,5 @@ export const navLinks = [
 export const trustStats = [
   { value: "500+", label: "Projects delivered" },
   { value: "200+", label: "Happy clients" },
-  { value: "7+", label: "Years in Peshawar" },
+  { value: "2013", label: "Serving Peshawar since" },
 ] as const;
