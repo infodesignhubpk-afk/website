@@ -12,7 +12,7 @@ export function organization(): JsonLdNode {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: absoluteUrl(siteConfig.url, "/logo.png"),
+    logo: "https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/uploads/1778247548637-ilzvtp-logo-updated-04.webp",
     foundingDate: String(siteConfig.founded),
     contactPoint: [
       {
@@ -52,7 +52,8 @@ export function localBusiness(): JsonLdNode {
     url: siteConfig.url,
     telephone: siteConfig.phone,
     email: siteConfig.email,
-    priceRange: "PKR",
+    foundingDate: String(siteConfig.founded),
+    currenciesAccepted: "PKR",
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,
@@ -110,6 +111,7 @@ export function service(s: Service): JsonLdNode {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": absoluteUrl(siteConfig.url, `/services/${s.slug}#service`),
     name: s.h1,
     serviceType: s.keyword,
     provider: {
