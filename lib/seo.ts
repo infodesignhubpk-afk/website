@@ -90,7 +90,8 @@ export function buildMetadata({
     .replace(/\s*(?:\||—|–|-)\s*Design Hub(?: Peshawar| Advertising)?$/i, "")
     .trim() || originalTitle;
   const concise = copy && (originalTitle.length > 47 || path === "/") ? copy.title : baseTitle;
-  const pageTitle = /\bDesign Hub\b/i.test(concise) ? concise : concise + " | " + siteConfig.name;
+  const suffix = (concise + " | " + siteConfig.name).length > 60 ? "Design Hub" : siteConfig.name;
+  const pageTitle = /\bDesign Hub\b/i.test(concise) ? concise : concise + " | " + suffix;
   if (copy?.description && (description.length > 160 || (noIndex && description.length < 70))) {
     description = copy.description;
   }
