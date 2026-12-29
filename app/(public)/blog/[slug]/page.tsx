@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"
                 priority
-                unoptimized
+                unoptimized={!post.image.startsWith("https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/") || post.image.includes("?")}
               />
             </div>
           )}
@@ -98,6 +98,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                   : post.body
               }
             />
+            {post.slug === "printing-services-peshawar" && (
+              <p className="mt-6 text-base leading-relaxed">
+                Compare <Link className="font-semibold underline underline-offset-4" href="/services/printing-services-peshawar">printing services in Peshawar</Link> for cards and brochures, or see <Link className="font-semibold underline underline-offset-4" href="/services/flex-printing-peshawar">flex printing for banners and hoardings</Link>.
+              </p>
+            )}
           </article>
         </Container>
       </Section>
