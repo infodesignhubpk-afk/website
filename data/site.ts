@@ -28,9 +28,10 @@ export const siteConfig: SiteConfig = {
     { days: "Sun", hours: "Closed" },
   ],
   social: {
-    facebook: "https://facebook.com/designhubpeshawar",
-    instagram: "https://instagram.com/designhubpeshawar",
-    linkedin: "https://linkedin.com/company/designhub-peshawar",
+    facebook: "https://www.facebook.com/designhubpak",
+    instagram: "https://www.instagram.com/designhub.pk/",
+    linkedin: "https://pk.linkedin.com/company/design-hub-advertiser",
+    youtube: "https://www.youtube.com/@designhub811",
   },
   founded: 2013,
 };
