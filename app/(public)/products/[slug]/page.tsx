@@ -39,19 +39,26 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
   const site = await getSite();
   const [categories, all] = await Promise.all([listCategories(), listPublishedProducts()]);
   const productCategories = categories.filter((c) => product.categoryIds.includes(c.id));
-  const others = all.filter((p) => p.id !== product.id).slice(0, 3);
+  const alternatives = all.filter((p) => p.id !== product.id);
+  const others = product.slug === "3d-signage"
+    ? alternatives.filter((p) => ["led-signage", "indoor-outdoor-signage", "large-format-printing"].includes(p.slug)).slice(0, 3)
+    : alternatives.slice(0, 3);
+  const productUrl = absoluteUrl(site.url, `/products/${product.slug}`);
 
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": productUrl + "#product",
+    url: productUrl,
     name: product.name,
-    description: product.description || product.shortDescription,
+    description: product.shortDescription || product.metaDescription || product.name,
     image: product.images,
     sku: product.id,
     brand: { "@type": "Brand", name: site.name },
     offers: {
       "@type": "Offer",
-      url: absoluteUrl(site.url, `/products/${product.slug}`),
+      url: productUrl,
+      seller: { "@type": "Organization", url: site.url, name: site.name },
       priceCurrency: product.currency,
       price: product.price,
       availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
@@ -122,6 +129,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
             </div>
           </div>
 
+          {product.slug === "3d-signage" && (
+            <p className="mt-8 max-w-3xl text-base leading-relaxed">
+              See how we designed, fabricated and installed <Link className="font-semibold underline underline-offset-4" href="/case-studies/kabirs-hotel-kalam-signage-design-installation-swat">hotel signage in Kalam, Swat</Link>, or explore <Link className="font-semibold underline underline-offset-4" href="/services/acrylic-signage-peshawar">acrylic letters and reception logos</Link>.
+            </p>
+          )}
+
           {product.description ? (
             <div className="mt-16 grid gap-12 border-t border-line pt-12 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -145,7 +158,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<Pa
                   <Link href={`/products/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg transition-all hover:-translate-y-1">
                     <div className="relative aspect-[4/3] bg-surface">
                       {p.images[0] ? (
-                        <Image src={p.images[0]} alt={p.name} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 33vw" unoptimized />
+                        <Image src={p.images[0]} alt={p.name} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 33vw" unoptimized={!p.images[0].startsWith("https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/") || p.images[0].includes("?")} />
                       ) : (
                         <div className="grid h-full place-items-center p-6 text-center text-lg font-bold">{p.name}</div>
                       )}
@@ -194,13 +207,13 @@ function ProductGallery({ name, images }: { name: string; images: string[] }) {
   return (
     <div className="space-y-3">
       <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-surface">
-        <Image src={first} alt={name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 60vw" priority unoptimized />
+        <Image src={first} alt={name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 60vw" priority unoptimized={!first.startsWith("https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/") || first.includes("?")} />
       </div>
       {rest.length > 0 ? (
         <ul className="grid grid-cols-4 gap-3">
           {rest.slice(0, 4).map((src, i) => (
             <li key={src} className="relative aspect-square overflow-hidden rounded-xl border border-line bg-surface">
-              <Image src={src} alt={`${name} image ${i + 2}`} fill className="object-cover" sizes="20vw" unoptimized />
+              <Image src={src} alt={`${name} image ${i + 2}`} fill className="object-cover" sizes="20vw" unoptimized={!src.startsWith("https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/") || src.includes("?")} />
             </li>
           ))}
         </ul>
