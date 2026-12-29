@@ -26,7 +26,7 @@ export async function HomeFAQ() {
             />
             <div className="relative mt-10 aspect-[16/9]">
               <Image
-                src="https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/uploads/1777736175782-4uszoi-illustration-map-of-peshawar.jpeg"
+                src="https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/uploads/1778247194014-w1c4ca-peshawar-illustration-map.webp"
                 alt="Illustrated map of Peshawar — the city we work across every day"
                 fill
                 sizes="(max-width: 1024px) 100vw, 35vw"
