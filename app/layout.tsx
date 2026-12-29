@@ -55,10 +55,12 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const seo = await getSeoSettings();
-  // Only a well-formed measurement ID reaches the inline script below.
+  // Validate configured measurement IDs before using them in a script.
   const gaId = [seo.gaId, process.env.NEXT_PUBLIC_GA_ID]
     .map((id) => id?.trim())
     .find((id): id is string => Boolean(id && GA_MEASUREMENT_ID.test(id)));
+  // This stream uses the upgraded Google container. It configures its own destinations.
+  const useContainer = gaId === "G-0TF2YRXRGJ" || gaId === "G-BPY8EP6CSP";
 
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
@@ -73,7 +75,17 @@ export default async function RootLayout({
         />
         {children}
 
-        {gaId ? (
+        {useContainer ? (
+          <>
+            <Script id="design-hub-google-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+            </Script>
+            <Script
+              src="https://www.googletagmanager.com/gtm.js?id=G-BPY8EP6CSP"
+              strategy="afterInteractive"
+            />
+          </>
+        ) : gaId ? (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
