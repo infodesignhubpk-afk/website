@@ -80,7 +80,7 @@ type HeroTile = {
 const heroTiles: HeroTile[] = [
   {
     src: "https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/uploads/1778320902438-jl5kht-02-reception.jpg",
-    alt: "Branded reception area with signage and interior identity",
+    alt: "Illuminated logo on a dark entrance wall",
     label: "Identity",
     caption: "Logo design + brand systems",
     offset: "",
@@ -88,7 +88,7 @@ const heroTiles: HeroTile[] = [
   },
   {
     src: "https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/uploads/1777736182563-kh2yzg-printed-materials.jpeg",
-    alt: "Stack of printed materials and stationery",
+    alt: "Matching printed stationery and promotional flyers in green and orange",
     label: "Print",
     caption: "600+ print runs delivered",
     offset: "mt-8",
@@ -96,7 +96,7 @@ const heroTiles: HeroTile[] = [
   },
   {
     src: "https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/uploads/1778247206128-2x6t4a-signboard-on-fast-food-restaurant-202605081726-3.webp",
-    alt: "Outdoor flex banner signboard installation",
+    alt: "Illuminated restaurant sign with a burger and flame above the entrance",
     label: "Signboards",
     caption: "Flex banners · Boards · Outdoor",
     offset: "-mt-8",
@@ -104,7 +104,7 @@ const heroTiles: HeroTile[] = [
   },
   {
     src: "https://pub-0e1879e89f994157b46dba1da3153292.r2.dev/products/1777997462671-lpbv3m-social-media-tips-blog-header-no-logo.webp",
-    alt: "Social media campaign creative for a client",
+    alt: "Collection of social media platform icons",
     label: "Digital",
     caption: "Meta Ads · Lead-gen for KP",
     offset: "",
@@ -116,7 +116,7 @@ function HeroVisual() {
   return (
     <div className="relative mx-auto max-w-md lg:max-w-none">
       <div className="grid grid-cols-2 gap-3 md:gap-4">
-        {heroTiles.map((tile) => (
+        {heroTiles.map((tile, index) => (
           <div
             key={tile.label}
             className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-line ${tile.offset}`}
@@ -125,7 +125,7 @@ function HeroVisual() {
               src={tile.src}
               alt={tile.alt}
               fill
-              priority
+              priority={index === 0}
               sizes="(max-width: 1024px) 50vw, 240px"
               className="object-cover"
             />
